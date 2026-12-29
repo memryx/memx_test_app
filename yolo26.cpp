@@ -283,9 +283,9 @@ cv::Mat YOLO26::preprocess(const cv::Mat &image) {
     cv::Mat padded;
     cv::copyMakeBorder(resized, padded,
                        padding_height_, // top,
-                       padding_height_, // bottom
+                       static_cast<int>(model_input_height_) - letterbox_height_ - padding_height_, // bottom
                        padding_width_,  // left
-                       padding_width_,  // right
+                       static_cast<int>(model_input_width_) - letterbox_width_ - padding_width_, // right
                        cv::BORDER_CONSTANT, cv::Scalar(0, 0, 0));
 
     // Convert to float and normalize (0–1)
